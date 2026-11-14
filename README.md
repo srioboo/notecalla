@@ -20,6 +20,10 @@ Aplicación web de aprendizaje de idiomas mediante tarjetas de memoria (flashcar
 
 ## Configuración local
 
+Forma rápida: `./scripts/dev.sh` instala dependencias, crea `.env`, levanta PostgreSQL, aplica migraciones, puebla datos en el primer arranque y lanza `bun dev`. Ver `./scripts/dev.sh --help` para las opciones.
+
+Pasos manuales (lo que hace el script por debajo):
+
 ```bash
 # 1. Instalar dependencias
 bun install
@@ -54,6 +58,8 @@ Ver `.env.example` para la plantilla.
 ## Comandos
 
 ```bash
+./scripts/dev.sh      # setup + servidor de desarrollo en un paso (--help para opciones)
+
 bun dev               # servidor de desarrollo (localhost:5173)
 bun build             # build de producción
 bun preview           # previsualizar el build de producción

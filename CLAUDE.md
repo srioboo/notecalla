@@ -20,6 +20,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```bash
+./scripts/dev.sh      # setup completo (deps, .env, Postgres, migraciones) + bun dev; --help para opciones
+
 bun dev               # servidor de desarrollo en localhost:5173
 bun build             # build de producción
 bun preview           # previsualizar el build de producción
