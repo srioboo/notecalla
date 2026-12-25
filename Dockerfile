@@ -1,5 +1,5 @@
 # Stage 1: build
-FROM node:22-alpine AS builder
+FROM node:26-alpine AS builder
 WORKDIR /app
 
 RUN npm install -g bun
@@ -11,7 +11,7 @@ COPY . .
 RUN bun run build
 
 # Stage 2: runtime
-FROM node:22-alpine
+FROM node:26-alpine
 WORKDIR /app
 
 COPY --from=builder /app/build ./build
