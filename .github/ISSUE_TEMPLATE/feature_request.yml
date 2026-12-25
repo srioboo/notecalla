@@ -1,6 +1,6 @@
 name: ✨ Feature request
 description: Nueva funcionalidad o mejora
-title: "[Feature]: "
+title: '[Feature]: '
 labels:
   - enhancement
   - triage
