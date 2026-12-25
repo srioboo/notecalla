@@ -6,10 +6,10 @@
 
 <!-- ✏️ Indica qué versiones reciben parches de seguridad. Si no hay versiones, deja la tabla así. -->
 
-| Versión            | Soporte |
-| ------------------ | ------- |
-| Última (`main`)    | ✅      |
-| Anteriores         | ❌      |
+| Versión         | Soporte |
+| --------------- | ------- |
+| Última (`main`) | ✅      |
+| Anteriores      | ❌      |
 
 ## Cómo reportar una vulnerabilidad
 

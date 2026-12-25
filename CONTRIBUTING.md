@@ -28,28 +28,28 @@ Todo cambio empieza con una issue, salvo correcciones triviales (erratas, enlace
 
 ### Etiquetas
 
-| Etiqueta        | Uso                                              |
-| --------------- | ------------------------------------------------ |
-| `bug`           | Algo no funciona como debería                    |
-| `enhancement`   | Nueva funcionalidad o mejora                     |
-| `documentation` | Cambios en la documentación                      |
-| `content`       | Contenido nuevo o editado (blogs/docs)           |
-| `dependencies`  | Actualización de dependencias (Dependabot)       |
-| `triage`        | Pendiente de revisar (se añade automáticamente)  |
-| `question`      | Se necesita más información                      |
-| `duplicate`     | Ya existe una issue o PR igual                   |
-| `wontfix`       | No se va a abordar                               |
+| Etiqueta        | Uso                                             |
+| --------------- | ----------------------------------------------- |
+| `bug`           | Algo no funciona como debería                   |
+| `enhancement`   | Nueva funcionalidad o mejora                    |
+| `documentation` | Cambios en la documentación                     |
+| `content`       | Contenido nuevo o editado (blogs/docs)          |
+| `dependencies`  | Actualización de dependencias (Dependabot)      |
+| `triage`        | Pendiente de revisar (se añade automáticamente) |
+| `question`      | Se necesita más información                     |
+| `duplicate`     | Ya existe una issue o PR igual                  |
+| `wontfix`       | No se va a abordar                              |
 
 Las etiquetas se definen en [`.github/labels.sh`](.github/labels.sh).
 
 ## 2. Ramas
 
-| Rama        | Para qué                                   | Recibe cambios de                         |
-| ----------- | ------------------------------------------ | ----------------------------------------- |
-| `main`      | Lo publicado                               | Solo PR desde `develop` o `hotfix/*`      |
-| `develop`   | Integración (rama por defecto). No se borra | PR de ramas de tarea; commits directos ocasionales |
-| `tipo/<n>-…` | Una issue o tarea concreta (sale de `develop`) | Tus commits                           |
-| `hotfix/<n>-…` | Corrección urgente de lo publicado (sale de `main`) | Tus commits                     |
+| Rama           | Para qué                                            | Recibe cambios de                                  |
+| -------------- | --------------------------------------------------- | -------------------------------------------------- |
+| `main`         | Lo publicado                                        | Solo PR desde `develop` o `hotfix/*`               |
+| `develop`      | Integración (rama por defecto). No se borra         | PR de ramas de tarea; commits directos ocasionales |
+| `tipo/<n>-…`   | Una issue o tarea concreta (sale de `develop`)      | Tus commits                                        |
+| `hotfix/<n>-…` | Corrección urgente de lo publicado (sale de `main`) | Tus commits                                        |
 
 El historial es **lineal**: las ramas se actualizan siempre con `rebase`, nunca con `merge`.
 
@@ -83,16 +83,16 @@ Sigue [Conventional Commits](https://www.conventionalcommits.org/es/):
 <tipo>(<ámbito opcional>): <descripción en minúscula y en imperativo>
 ```
 
-| Tipo       | Cuándo usarlo                                         |
-| ---------- | ----------------------------------------------------- |
-| `feat`     | Nueva funcionalidad                                   |
-| `fix`      | Corrección de un bug                                  |
-| `docs`     | Solo documentación                                    |
-| `content`  | Contenido nuevo o editado                             |
-| `refactor` | Cambio de código sin cambiar el comportamiento        |
-| `test`     | Añadir o corregir tests                               |
-| `chore`    | Mantenimiento (dependencias, configuración...)        |
-| `ci`       | Cambios en GitHub Actions u otra integración continua |
+| Tipo                               | Cuándo usarlo                                                    |
+| ---------------------------------- | ---------------------------------------------------------------- |
+| `feat`                             | Nueva funcionalidad                                              |
+| `fix`                              | Corrección de un bug                                             |
+| `docs`                             | Solo documentación                                               |
+| `content`                          | Contenido nuevo o editado                                        |
+| `refactor`                         | Cambio de código sin cambiar el comportamiento                   |
+| `test`                             | Añadir o corregir tests                                          |
+| `chore`                            | Mantenimiento (dependencias, configuración...)                   |
+| `ci`                               | Cambios en GitHub Actions u otra integración continua            |
 | `perf`, `style`, `build`, `revert` | Ver la [especificación](https://www.conventionalcommits.org/es/) |
 
 Ejemplos:
@@ -133,10 +133,10 @@ bun run check && bun run lint && bun run test && bun run build
 
 ### Cómo fusionar
 
-| Método               | Cuándo                                                                      |
-| -------------------- | --------------------------------------------------------------------------- |
-| **Rebase and merge** | Ya limpiaste los commits en local y quieres conservarlos tal cual           |
-| **Squash and merge** | Prefieres un único commit; su mensaje será el título del PR                 |
+| Método               | Cuándo                                                            |
+| -------------------- | ----------------------------------------------------------------- |
+| **Rebase and merge** | Ya limpiaste los commits en local y quieres conservarlos tal cual |
+| **Squash and merge** | Prefieres un único commit; su mensaje será el título del PR       |
 
 El merge commit está desactivado. La rama de tarea se borra tras el merge.
 
@@ -156,7 +156,7 @@ gh pr create --base main --head develop --title "chore(release): <versión o res
 
 ### Después de publicar
 
-GitHub reescribe los commits al hacer *Rebase and merge* (mismo contenido, distinto SHA), así que
+GitHub reescribe los commits al hacer _Rebase and merge_ (mismo contenido, distinto SHA), así que
 `develop` y `main` aparecen como divergentes. Sincroniza `develop` justo después del merge:
 
 ```bash
@@ -216,6 +216,7 @@ gh pr create --base main --title "fix: corregir el error de login"
    ```
 
    `develop` pasa a ser `main` (con la corrección) más sus commits pendientes de publicar.
+
 3. **Las issues se cierran solas.** `Closes #<n>` solo actúa al fusionar en la rama por defecto
    (`develop`), así que para los hotfix lo hace la Action **Hotfix issues**: cierra las issues del
    `Closes #<n>`, comenta con el PR y quita `triage`. Si la Action fallara, ciérralas a mano con

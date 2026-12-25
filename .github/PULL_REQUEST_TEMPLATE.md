@@ -7,6 +7,7 @@
 <!-- "Closes #123" cierra la issue automáticamente al fusionar en develop (la rama por defecto).
      En un hotfix/* a main la cierra la Action "Hotfix issues" (ver CONTRIBUTING.md).
      Si no hay issue, borra la línea. -->
+
 Closes #
 
 ## Tipo de cambio
