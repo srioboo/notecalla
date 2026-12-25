@@ -25,3 +25,34 @@ vite.config.ts.timestamp-*
 test-results
 # SQLite
 *.db
+
+# --- Base de plantilla-repositorio ---
+
+# Sistema operativo
+Desktop.ini
+
+# Editores e IDEs
+.idea/*
+!.idea/codeStyles/
+!.idea/inspectionProfiles/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+*~
+
+# Logs y temporales
+*.log
+tmp/
+.cache/
+
+# Dependencias y builds habituales
+node_modules/
+dist/
+build/
+coverage/
+__pycache__/
+.venv/
+
+# Configuración local de Claude Code
+.claude/settings.local.json
