@@ -15,7 +15,7 @@ jobs:
     name: Type check & lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: oven-sh/setup-bun@v2
         with:
@@ -50,7 +50,7 @@ jobs:
     env:
       DATABASE_URL: postgresql://notecalla:notecalla@localhost:5432/notecalla
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: oven-sh/setup-bun@v2
         with:
@@ -85,7 +85,7 @@ jobs:
     env:
       DATABASE_URL: postgresql://notecalla:notecalla@localhost:5432/notecalla
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: oven-sh/setup-bun@v2
         with:
