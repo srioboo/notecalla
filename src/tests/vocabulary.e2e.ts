@@ -42,7 +42,7 @@ test.describe('Sesión de vocabulario', () => {
 			if (!(await revealBtn.isVisible({ timeout: 3000 }).catch(() => false))) break;
 
 			await revealBtn.click();
-			await page.getByRole('button', { name: 'Fácil' }).click();
+			await page.getByRole('button', { name: 'Fácil', exact: true }).click();
 		}
 
 		await expect(page).toHaveURL(/\/study\/summary/, { timeout: 15000 });
