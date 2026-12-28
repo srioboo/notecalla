@@ -73,7 +73,11 @@ const adapter: Adapter = {
 export const lucia = new Lucia(adapter, {
 	sessionCookie: {
 		attributes: {
-			secure: process.env.NODE_ENV === 'production'
+			// COOKIE_SECURE=false para servir por HTTP sin TLS (p. ej. en una LAN detrás de un
+			// proxy sin certificado): con Secure, el navegador descarta la cookie y no hay sesión.
+			secure: process.env.COOKIE_SECURE
+				? process.env.COOKIE_SECURE === 'true'
+				: process.env.NODE_ENV === 'production'
 		}
 	},
 	getUserAttributes(attrs) {
