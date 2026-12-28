@@ -105,3 +105,12 @@ jobs:
 
       - name: Run E2E tests
         run: bun run test:e2e
+
+      # Captura, traza y error-context.md de los tests que fallan (ver #11).
+      - name: Upload Playwright results
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-results
+          path: test-results/
+          retention-days: 7

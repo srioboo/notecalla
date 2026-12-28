@@ -7,6 +7,8 @@ export default defineConfig({
 		reuseExistingServer: !process.env.CI
 	},
 	testMatch: '**/*.e2e.{ts,js}',
+	// Solo para los tests que fallan: quedan en test-results/ (el CI lo sube como artifact).
+	use: { screenshot: 'only-on-failure', trace: 'retain-on-failure' },
 	projects: [
 		{
 			name: 'chromium',
