@@ -43,7 +43,10 @@ bun run db:studio     # Drizzle Studio UI
 
 ```
 DATABASE_URL   # postgresql://user:password@host:5432/db
+COOKIE_SECURE  # opcional: false para servir por HTTP sin TLS (por defecto, Secure en producción)
 ```
+
+El contenedor (`Dockerfile` + `docker-entrypoint.sh`) aplica migraciones (`src/lib/server/db/migrate.ts`, sin drizzle-kit) y el seed al arrancar; el seed no hace nada si ya hay mazos del sistema. La imagen se publica en GHCR al etiquetar `vX.Y.Z` (`.github/workflows/docker-publish.yml`).
 
 Ver `.env.example` para la plantilla. En local usar Docker: `docker compose up postgres -d`.
 
