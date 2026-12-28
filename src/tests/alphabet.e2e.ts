@@ -61,7 +61,7 @@ test.describe('Modo alfabeto', () => {
 			}
 
 			await revealBtn.click();
-			await page.getByRole('button', { name: 'Fácil' }).click();
+			await page.getByRole('button', { name: 'Fácil', exact: true }).click();
 		}
 	});
 
