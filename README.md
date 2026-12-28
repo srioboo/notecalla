@@ -94,6 +94,20 @@ La app genera un servidor Node.js estándar en `build/`. Cualquier plataforma qu
 
 Requisito: proporcionar `DATABASE_URL` apuntando a un servidor PostgreSQL accesible.
 
+### Imagen Docker
+
+Al etiquetar una release (`git tag v1.2.0 && git push origin v1.2.0`) el workflow `docker-publish` publica la imagen en `ghcr.io/srioboo/notecalla` con las etiquetas `1.2.0`, `1.2` y `latest`.
+
+Al arrancar, el contenedor aplica las migraciones pendientes y, si la base de datos no tiene mazos del sistema, carga los datos iniciales (`docker-entrypoint.sh`). Después arranca la app en el puerto 3000.
+
+| Variable          | Uso                                                                                                                 |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `DATABASE_URL`    | Obligatoria. `postgresql://user:password@host:5432/db`                                                              |
+| `COOKIE_SECURE`   | `false` si se sirve por HTTP sin TLS (p. ej. en una LAN). Por defecto la cookie de sesión exige HTTPS en producción |
+| `PROTOCOL_HEADER` | Detrás de un proxy: `x-forwarded-proto`, para que SvelteKit acepte los formularios (protección CSRF)                |
+| `ORIGIN`          | Alternativa a `PROTOCOL_HEADER` con un único dominio fijo: `https://notecalla.example.com`                          |
+| `SKIP_DB_SETUP`   | `true` para no ejecutar migraciones ni seed al arrancar                                                             |
+
 ## Licencia
 
 MIT
