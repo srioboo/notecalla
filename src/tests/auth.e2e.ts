@@ -16,7 +16,8 @@ async function register(page: import('@playwright/test').Page, email: string, pa
 test.describe('Autenticación', () => {
 	test('registro → logout → login', async ({ page }) => {
 		await register(page, EMAIL, PASSWORD);
-		await expect(page.getByText('Estudiar')).toBeVisible();
+		// El enlace: el anunciador de rutas de Svelte también contiene "Estudiar — Notecalla".
+		await expect(page.getByRole('link', { name: 'Estudiar' })).toBeVisible();
 
 		// Logout
 		await page.getByRole('button', { name: 'Salir' }).click();
