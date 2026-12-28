@@ -671,6 +671,15 @@ const KO_VOCAB: Array<{
 ];
 
 async function seed() {
+	// Los mazos no tienen clave única por nombre: repetir el seed los duplicaría.
+	// Si ya hay mazos del sistema, no se hace nada (el contenedor lo ejecuta en cada arranque).
+	const existing = await db.query.decks.findFirst({ where: (d, { eq }) => eq(d.isSystem, true) });
+	if (existing) {
+		console.log('🌱 Seed omitido: ya hay mazos del sistema.');
+		await client.end();
+		return;
+	}
+
 	console.log('🌱 Seeding database…');
 
 	// Languages
