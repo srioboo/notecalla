@@ -1,12 +1,12 @@
 import { test, expect } from '@playwright/test';
 
-const UNIQUE = Date.now();
-const EMAIL = `alpha_${UNIQUE}@example.com`;
 const PASSWORD = 'Segura1234!';
 
+// Un email por test: todos los tests del fichero se registran en beforeEach.
 async function doRegister(page: import('@playwright/test').Page) {
+	const email = `alpha_${Date.now()}_${Math.random().toString(36).slice(2, 8)}@example.com`;
 	await page.goto('/register');
-	await page.getByLabel('Email').fill(EMAIL);
+	await page.getByLabel('Email').fill(email);
 	await page.getByLabel('Contraseña').first().fill(PASSWORD);
 	await page.getByLabel('Repetir contraseña').fill(PASSWORD);
 	await page.getByRole('button', { name: 'Crear cuenta' }).click();
@@ -18,16 +18,18 @@ test.describe('Modo alfabeto', () => {
 		await doRegister(page);
 	});
 
-	test('navega a selector de idioma de alfabeto', async ({ page }) => {
+	test('navega al alfabeto del idioma activo', async ({ page }) => {
+		// /alphabet redirige a /alphabet/<lang> según la cookie `lang` (por defecto, ja).
 		await page.getByRole('link', { name: 'Alfabeto' }).click();
-		await expect(page).toHaveURL('/alphabet');
-		await expect(page.getByText(/japonés|coreano/i)).toBeVisible();
+		await expect(page).toHaveURL('/alphabet/ja');
+		await expect(page.getByRole('heading', { name: 'Japonés — Alfabeto' })).toBeVisible();
 	});
 
 	test('flujo hiragana: selector → sesión sin tarjetas repetidas', async ({ page }) => {
 		await page.goto('/alphabet/ja');
 
-		const hirBtn = page.getByText('Hiragana').first();
+		// El botón del mazo, no el párrafo "Practica hiragana y katakana." de la cabecera.
+		const hirBtn = page.getByRole('button', { name: /Hiragana/ });
 		const visible = await hirBtn.isVisible({ timeout: 5000 }).catch(() => false);
 		if (!visible) {
 			test.skip();
