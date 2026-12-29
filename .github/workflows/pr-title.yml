@@ -2,8 +2,10 @@
 # Útil sobre todo con "Squash and merge", donde el título del PR es el mensaje del commit en main.
 name: PR title
 
+# Con pull_request (no pull_request_target): no ejecuta código del PR y le basta
+# un token de solo lectura. pull_request_target no llegaba a arrancar (#15).
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, edited, synchronize, reopened]
 
 permissions:
