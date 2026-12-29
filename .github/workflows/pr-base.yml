@@ -2,12 +2,14 @@
 # hotfix/* (corrección urgente). Ver CONTRIBUTING.md.
 # setup.sh marca este check como obligatorio en main.
 #
-# Nota: con pull_request_target se ejecuta la versión de este fichero que hay en
-# main, así que un cambio aquí solo tiene efecto después de publicarlo.
+# Nota: con pull_request se ejecuta la versión de este fichero que trae el PR, así
+# que un PR podría relajar su propio check. Se acepta porque solo escribe el dueño
+# del repo y los PR de forks se rechazan igual. pull_request_target no llegaba a
+# arrancar (#15).
 name: PR origen
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, edited, synchronize, reopened]
     branches: [main]
 
