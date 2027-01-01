@@ -44,12 +44,12 @@ Las etiquetas se definen en [`.github/labels.sh`](.github/labels.sh).
 
 ## 2. Ramas
 
-| Rama           | Para qué                                            | Recibe cambios de                                  |
-| -------------- | --------------------------------------------------- | -------------------------------------------------- |
-| `main`         | Lo publicado                                        | Solo PR desde `develop` o `hotfix/*`               |
-| `develop`      | Integración (rama por defecto). No se borra         | PR de ramas de tarea; commits directos ocasionales |
-| `tipo/<n>-…`   | Una issue o tarea concreta (sale de `develop`)      | Tus commits                                        |
-| `hotfix/<n>-…` | Corrección urgente de lo publicado (sale de `main`) | Tus commits                                        |
+| Rama           | Para qué                                            | Recibe cambios de                    |
+| -------------- | --------------------------------------------------- | ------------------------------------ |
+| `main`         | Lo publicado                                        | Solo PR desde `develop` o `hotfix/*` |
+| `develop`      | Integración (rama por defecto). No se borra         | PR de ramas de tarea                 |
+| `tipo/<n>-…`   | Una issue o tarea concreta (sale de `develop`)      | Tus commits                          |
+| `hotfix/<n>-…` | Corrección urgente de lo publicado (sale de `main`) | Tus commits                          |
 
 El historial es **lineal**: las ramas se actualizan siempre con `rebase`, nunca con `merge`.
 
@@ -139,6 +139,20 @@ bun run check && bun run lint && bun run test && bun run build
 | **Squash and merge** | Prefieres un único commit; su mensaje será el título del PR       |
 
 El merge commit está desactivado. La rama de tarea se borra tras el merge.
+
+### Checks obligatorios
+
+Los rulesets de `develop` y `main` exigen que pasen los jobs del CI (`.github/workflows/ci.yml`):
+**Type check & lint**, **Unit tests**, **E2E tests** y **Dependency audit**. En `main` se exigen,
+además, **Validar título** y **Origen del PR**.
+
+- Un PR con algún check en rojo no se puede fusionar. Si un test falla de forma intermitente,
+  relanza el job y abre una issue con los resultados de Playwright que sube el CI.
+- En `develop` tampoco se puede hacer push directo de commits que no hayan pasado el CI, así que
+  todo entra por PR. Solo los administradores del repo pueden saltarse la regla, para el push
+  forzado de `sync-develop.sh` (ver la [sección 5](#5-publicar-pr-de-develop-a-main)).
+- Si cambia el nombre de un job en `ci.yml`, hay que actualizarlo también en los rulesets
+  (_Settings → Rules_). Si no, el check antiguo se queda esperando y bloquea todos los PR.
 
 ## 5. Publicar: PR de `develop` a `main`
 
