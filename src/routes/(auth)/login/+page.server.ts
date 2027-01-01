@@ -16,6 +16,10 @@ export const actions: Actions = {
 			.toLowerCase();
 		const password = String(data.get('password') ?? '');
 
+		if (!email || !password) {
+			return fail(400, { email, error: 'Introduce tu email y tu contraseña.' });
+		}
+
 		const user = await db.query.users.findFirst({
 			where: (u, { eq }) => eq(u.email, email)
 		});

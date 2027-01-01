@@ -26,7 +26,7 @@
 	</div>
 
 	{#if form?.error}
-		<p class="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{form.error}</p>
+		<p role="alert" class="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{form.error}</p>
 	{/if}
 
 	{#if showCreate}
@@ -35,9 +35,11 @@
 			<form
 				method="POST"
 				action="?/create"
+				novalidate
 				use:enhance={() =>
-					async ({ update }) => {
-						showCreate = false;
+					async ({ result, update }) => {
+						// Si falla, el formulario sigue abierto con lo escrito y se ve el error.
+						if (result.type === 'success') showCreate = false;
 						await update();
 					}}
 				class="space-y-3"

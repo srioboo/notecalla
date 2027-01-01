@@ -13,6 +13,11 @@ export default defineConfig({
 		{
 			name: 'chromium',
 			use: { ...devices['Desktop Chrome'] }
+		},
+		// Firefox valida y muestra los formularios de forma distinta (#17).
+		{
+			name: 'firefox',
+			use: { ...devices['Desktop Firefox'] }
 		}
 	],
 	reporter: process.env.CI ? 'github' : 'list'

@@ -1,9 +1,9 @@
 import { test, expect } from '@playwright/test';
-import { gotoHydrated, register } from './helpers';
+import { gotoHydrated, register, uniqueEmail } from './helpers';
 
 // Un email por test: todos los tests del fichero se registran en beforeEach.
 async function doRegister(page: import('@playwright/test').Page) {
-	await register(page, `alpha_${Date.now()}_${Math.random().toString(36).slice(2, 8)}@example.com`);
+	await register(page, uniqueEmail('alpha'));
 }
 
 test.describe('Modo alfabeto', () => {

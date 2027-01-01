@@ -1,5 +1,5 @@
 # Comprueba cada push a develop y main y cada PR: tipos y lint, tests unitarios
-# y E2E (Playwright, solo Chromium) contra un PostgreSQL de servicio, y las
+# y E2E (Playwright, Chromium y Firefox) contra un PostgreSQL de servicio, y las
 # vulnerabilidades de las dependencias.
 #
 # La versión de Bun sale del campo packageManager de package.json, la misma que
@@ -159,15 +159,15 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}-chromium
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}-chromium-firefox
 
       - name: Install Playwright browsers
         if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: bunx playwright install --with-deps chromium
+        run: bunx playwright install --with-deps chromium firefox
 
       - name: Install Playwright system dependencies
         if: steps.playwright-cache.outputs.cache-hit == 'true'
-        run: bunx playwright install-deps chromium
+        run: bunx playwright install-deps chromium firefox
 
       - name: Apply migrations
         run: bun run db:migrate
