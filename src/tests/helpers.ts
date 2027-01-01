@@ -3,6 +3,14 @@ import { expect, type Page } from '@playwright/test';
 export const PASSWORD = 'Segura1234!';
 
 /**
+ * Email que no se repite entre tests ni entre navegadores: los proyectos de
+ * Playwright (chromium y firefox) se ejecutan en paralelo contra la misma BD.
+ */
+export function uniqueEmail(prefix: string) {
+	return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}@example.com`;
+}
+
+/**
  * Como `page.goto`, pero espera a que SvelteKit haya hidratado la página.
  * `goto` termina antes: un `fill` o un `click` anterior a la hidratación puede
  * perderse (handlers `onclick` aún sin enlazar, valores que la hidratación pisa; #11).

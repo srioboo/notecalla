@@ -1,11 +1,8 @@
 import { test, expect } from '@playwright/test';
-import { gotoHydrated, register } from './helpers';
-
-const UNIQUE = Date.now();
-const EMAIL = `vocab_${UNIQUE}@example.com`;
+import { gotoHydrated, register, uniqueEmail } from './helpers';
 
 async function doRegister(page: import('@playwright/test').Page) {
-	await register(page, EMAIL);
+	await register(page, uniqueEmail('vocab'));
 }
 
 test.describe('Sesión de vocabulario', () => {

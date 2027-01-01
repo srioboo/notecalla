@@ -12,10 +12,14 @@
 	<h2 class="mb-6 text-xl font-semibold text-gray-900">Iniciar sesión</h2>
 
 	{#if form?.error}
-		<p class="mb-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{form.error}</p>
+		<p role="alert" class="mb-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+			{form.error}
+		</p>
 	{/if}
 
-	<form method="POST" use:enhance class="space-y-4">
+	<!-- novalidate: la validación la hace el servidor y su mensaje se muestra siempre.
+	     Firefox no siempre muestra el aviso nativo de minlength y el envío se bloqueaba sin explicación (#17). -->
+	<form method="POST" use:enhance novalidate class="space-y-4">
 		<div>
 			<label for="email" class="mb-1 block text-sm font-medium text-gray-700">Email</label>
 			<input
