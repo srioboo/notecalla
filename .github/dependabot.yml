@@ -49,6 +49,12 @@ updates:
     labels:
       - dependencies
     open-pull-requests-limit: 5
+    # El salto de versión mayor de Node se hace a propósito y de una vez
+    # (Dockerfile, CI y documentación), no desde un PR de Dependabot.
+    ignore:
+      - dependency-name: node
+        update-types:
+          - version-update:semver-major
     groups:
       docker-minor-and-patch:
         update-types:
