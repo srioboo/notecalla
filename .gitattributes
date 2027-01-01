@@ -1,0 +1,27 @@
+# Saltos de línea LF en todos los ficheros de texto, se clonen donde se clonen.
+* text=auto eol=lf
+
+# Los scripts de cmd.exe necesitan CRLF en Windows (etiquetas y goto fallan con LF).
+# Se guardan en LF en el repositorio y se escriben con CRLF en la copia de trabajo.
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Binarios: no se normalizan ni se muestran como diff de texto.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.eot binary
+*.zip binary
+*.tgz binary
+*.gz binary
+*.apkg binary
+*.lockb binary
