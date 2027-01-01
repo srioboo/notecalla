@@ -1,16 +1,11 @@
 import { test, expect } from '@playwright/test';
+import { gotoHydrated, register } from './helpers';
 
 const UNIQUE = Date.now();
 const EMAIL = `vocab_${UNIQUE}@example.com`;
-const PASSWORD = 'Segura1234!';
 
 async function doRegister(page: import('@playwright/test').Page) {
-	await page.goto('/register');
-	await page.getByLabel('Email').fill(EMAIL);
-	await page.getByLabel('Contraseña').first().fill(PASSWORD);
-	await page.getByLabel('Repetir contraseña').fill(PASSWORD);
-	await page.getByRole('button', { name: 'Crear cuenta' }).click();
-	await expect(page).toHaveURL('/study');
+	await register(page, EMAIL);
 }
 
 test.describe('Sesión de vocabulario', () => {
@@ -33,7 +28,7 @@ test.describe('Sesión de vocabulario', () => {
 
 		await deckSelect.selectOption({ index: 1 });
 		const deckId = await deckSelect.inputValue();
-		await page.goto(`/study/session?deck=${deckId}&limit=5&timer=0`);
+		await gotoHydrated(page, `/study/session?deck=${deckId}&limit=5&timer=0`);
 		await expect(page).toHaveURL(/\/study\/session/);
 		await expect(page.getByTestId('flashcard')).toBeVisible({ timeout: 10000 });
 
