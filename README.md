@@ -10,7 +10,7 @@ Aplicación web de aprendizaje de idiomas mediante tarjetas de memoria (flashcar
 - **Base de datos**: PostgreSQL (Podman/Docker en local, cualquier servidor PG en producción)
 - **Auth**: Lucia v3 (email/contraseña)
 - **Testing**: Vitest (unit) + Playwright (e2e)
-- **Runtime**: Node.js 22 (`adapter-node`)
+- **Runtime**: Node.js 26 (`adapter-node`)
 - **Package manager**: Bun
 
 ## Requisitos
