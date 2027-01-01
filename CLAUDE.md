@@ -15,7 +15,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **Database**: PostgreSQL (Docker local; cualquier servidor PG en producción)
 - **Auth**: Lucia v3 (email/contraseña)
 - **Testing**: Vitest (unit) + Playwright (e2e)
-- **Deployment**: Node.js 22 (`@sveltejs/adapter-node`); contenerizable con Docker
+- **Deployment**: Node.js 26 (`@sveltejs/adapter-node`); contenerizable con Docker
 
 ## Commands
 
