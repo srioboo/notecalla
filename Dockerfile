@@ -1,5 +1,5 @@
 # Stage 1: build
-FROM node:22-alpine AS builder
+FROM node:26-alpine AS builder
 WORKDIR /app
 
 COPY package.json bun.lock ./
@@ -15,7 +15,7 @@ RUN DATABASE_URL=postgresql://build:build@localhost:5432/build bun run build
 RUN bun build src/lib/server/db/migrate.ts src/lib/server/db/seed.ts --target=node --outdir=dist-db
 
 # Stage 2: runtime
-FROM node:22-alpine
+FROM node:26-alpine
 WORKDIR /app
 
 COPY --from=builder /app/build ./build
