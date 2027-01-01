@@ -1,16 +1,9 @@
 import { test, expect } from '@playwright/test';
-
-const PASSWORD = 'Segura1234!';
+import { gotoHydrated, register } from './helpers';
 
 // Un email por test: todos los tests del fichero se registran en beforeEach.
 async function doRegister(page: import('@playwright/test').Page) {
-	const email = `alpha_${Date.now()}_${Math.random().toString(36).slice(2, 8)}@example.com`;
-	await page.goto('/register');
-	await page.getByLabel('Email').fill(email);
-	await page.getByLabel('Contraseña').first().fill(PASSWORD);
-	await page.getByLabel('Repetir contraseña').fill(PASSWORD);
-	await page.getByRole('button', { name: 'Crear cuenta' }).click();
-	await expect(page).toHaveURL('/study');
+	await register(page, `alpha_${Date.now()}_${Math.random().toString(36).slice(2, 8)}@example.com`);
 }
 
 test.describe('Modo alfabeto', () => {
@@ -26,7 +19,7 @@ test.describe('Modo alfabeto', () => {
 	});
 
 	test('flujo hiragana: selector → sesión sin tarjetas repetidas', async ({ page }) => {
-		await page.goto('/alphabet/ja');
+		await gotoHydrated(page, '/alphabet/ja');
 
 		// El botón del mazo, no el párrafo "Practica hiragana y katakana." de la cabecera.
 		const hirBtn = page.getByRole('button', { name: /Hiragana/ });
@@ -66,7 +59,7 @@ test.describe('Modo alfabeto', () => {
 	});
 
 	test('flujo jamo coreano: consonantes → sesión arranca', async ({ page }) => {
-		await page.goto('/alphabet/ko');
+		await gotoHydrated(page, '/alphabet/ko');
 
 		const conBtn = page
 			.locator('button')
