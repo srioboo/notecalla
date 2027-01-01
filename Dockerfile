@@ -2,9 +2,9 @@
 FROM node:22-alpine AS builder
 WORKDIR /app
 
-RUN npm install -g bun
-
 COPY package.json bun.lock ./
+# La misma versión de Bun que el CI: la del campo packageManager de package.json.
+RUN npm install -g "bun@$(node -p "require('./package.json').packageManager.split('@')[1]")"
 RUN bun install --frozen-lockfile
 
 COPY . .
